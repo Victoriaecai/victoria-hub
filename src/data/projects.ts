@@ -4,7 +4,7 @@ import columnsDemo from '../assets/videos/columns_demo.mp4';
 import columnsPic from '../assets/images/columns.png';
 import cineMatch from '../assets/images/pickmechoosemewatchme.png';
 import victoriaHub from '../assets/images/victoriahub.jpg';
-import theSixList from '../assets/images/thesixlist.png';
+import theSixList from '../assets/images/thesixlist.jpg';
 
 export interface Project {
   slug: string;
