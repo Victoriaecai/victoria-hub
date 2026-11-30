@@ -124,8 +124,20 @@ export function WaterBackground() {
     let raf = 0;
     let lastDraw = -Infinity;
     const start = performance.now();
+    // While the home hero fills the screen the lines are almost entirely hidden behind it,
+    // so don't spend GPU time animating them until the visitor scrolls down.
+    let heroCovers = false;
+    const checkHero = () => {
+      heroCovers = !!document.querySelector('.hero') && window.scrollY < window.innerHeight * 0.5;
+      // fully hidden (not just paused) so the GPU doesn't composite it behind the hero at all
+      canvas.style.visibility = heroCovers ? 'hidden' : '';
+    };
+    checkHero();
+    const heroTimer = window.setInterval(checkHero, 500);
+    window.addEventListener('scroll', checkHero, { passive: true });
+
     const draw = (now: number) => {
-      if (now - lastDraw >= FRAME_MS - 1) {
+      if ((!heroCovers || lastDraw < 0) && now - lastDraw >= FRAME_MS - 1) {
         lastDraw = now;
         gl.uniform1f(uTime, (now - start) / 1000);
         gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
@@ -149,6 +161,8 @@ export function WaterBackground() {
 
     return () => {
       cancelAnimationFrame(raf);
+      window.clearInterval(heroTimer);
+      window.removeEventListener('scroll', checkHero);
       window.removeEventListener('resize', resize);
       canvas.classList.remove('ready');
       gl.deleteBuffer(buf);
@@ -159,7 +173,6 @@ export function WaterBackground() {
   return (
     <div className="water" aria-hidden="true">
       <canvas ref={canvasRef} className="water-canvas" />
-      <div className="water-grain" />
     </div>
   );
 }

@@ -67,12 +67,7 @@
   background-clip: text;
   color: transparent;
   filter: drop-shadow(0 0 18px rgba(255, 220, 160, 0.25));
-  animation: shimmer 7s ease-in-out infinite alternate;
-}
-
-@keyframes shimmer {
-  from { background-position: 100% 0; }
-  to   { background-position: 0% 0; }
+  background-position: 40% 0; /* static gold sheen: animating it repaints the text every frame */
 }
 
 .hero-actions {
