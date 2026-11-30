@@ -20,6 +20,12 @@ precision highp float;
 varying vec2 vUv;
 uniform vec2 uRes;
 uniform float uTime;
+uniform vec3 uBgTop;
+uniform vec3 uBgBottom;
+uniform vec3 uWashA;
+uniform vec3 uWashB;
+uniform vec3 uGold;
+uniform vec3 uSea;
 
 // Coverage (0..1) of one flowing line at pixel p.
 float flowLine(vec2 p, float base, float amp1, float amp2, float phase) {
@@ -39,19 +45,17 @@ void main() {
   float H = uRes.y;
   float x = p.x / uRes.x;
 
-  vec3 ivory = vec3(0.984, 0.969, 0.941);
-  vec3 sand  = vec3(0.945, 0.910, 0.850);
-  vec3 col = mix(ivory, sand, smoothstep(0.25, 1.1, p.y / H));
+  vec3 col = mix(uBgTop, uBgBottom, smoothstep(0.25, 1.1, p.y / H));
 
   // Soft drifting washes of lagoon and coral
   vec2 c1 = vec2(0.08 + 0.04 * sin(uTime * 0.05), 0.62 + 0.05 * cos(uTime * 0.04)) * uRes;
   vec2 c2 = vec2(0.92 + 0.03 * cos(uTime * 0.045), 0.12 + 0.04 * sin(uTime * 0.05)) * uRes;
   float r = max(uRes.x, uRes.y);
-  col = mix(col, vec3(0.62, 0.79, 0.76), 0.30 * exp(-pow(length(p - c1) / (0.38 * r), 2.0)));
-  col = mix(col, vec3(0.96, 0.80, 0.72), 0.26 * exp(-pow(length(p - c2) / (0.34 * r), 2.0)));
+  col = mix(col, uWashA, 0.30 * exp(-pow(length(p - c1) / (0.38 * r), 2.0)));
+  col = mix(col, uWashB, 0.26 * exp(-pow(length(p - c2) / (0.34 * r), 2.0)));
 
-  vec3 gold = vec3(0.72, 0.56, 0.31);
-  vec3 sea  = vec3(0.30, 0.53, 0.52);
+  vec3 gold = uGold;
+  vec3 sea  = uSea;
 
   // Main ribbon: a bundle of parallel lines sweeping across the bottom
   for (int i = 0; i < 9; i++) {
@@ -116,6 +120,39 @@ export function WaterBackground() {
 
     const uRes = gl.getUniformLocation(program, 'uRes');
     const uTime = gl.getUniformLocation(program, 'uTime');
+
+    // Day (ivory/sand, gold & sea-glass lines) and night (deep blue, moonlit lines) colours
+    const PALETTES = {
+      blossom: {
+        uBgTop: [0.984, 0.969, 0.941],
+        uBgBottom: [0.945, 0.91, 0.85],
+        uWashA: [0.62, 0.79, 0.76],
+        uWashB: [0.96, 0.8, 0.72],
+        uGold: [0.72, 0.56, 0.31],
+        uSea: [0.3, 0.53, 0.52],
+      },
+      night: {
+        uBgTop: [0.043, 0.075, 0.11],
+        uBgBottom: [0.07, 0.115, 0.15],
+        uWashA: [0.12, 0.26, 0.28],
+        uWashB: [0.22, 0.17, 0.24],
+        uGold: [0.86, 0.72, 0.46],
+        uSea: [0.48, 0.74, 0.69],
+      },
+    } as const;
+    let needsRedraw = true;
+    const applyColours = () => {
+      const p = PALETTES[document.documentElement.dataset.theme === 'night' ? 'night' : 'blossom'];
+      for (const [name, rgb] of Object.entries(p)) gl.uniform3f(gl.getUniformLocation(program, name), rgb[0], rgb[1], rgb[2]);
+      needsRedraw = true;
+    };
+    applyColours();
+    const themeWatcher = new MutationObserver(() => {
+      applyColours();
+      // with reduced motion there's no animation loop, so repaint once for the new colours
+      if (reduceMotion) requestAnimationFrame(draw);
+    });
+    themeWatcher.observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
     const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
     // The lines move slowly, so 30fps looks identical to 60 at half the GPU cost.
@@ -129,15 +166,16 @@ export function WaterBackground() {
     let heroCovers = false;
     const checkHero = () => {
       heroCovers = !!document.querySelector('.hero') && window.scrollY < window.innerHeight * 0.5;
-      // fully hidden (not just paused) so the GPU doesn't composite it behind the hero at all
-      canvas.style.visibility = heroCovers ? 'hidden' : '';
+      // faded fully out (not just paused) behind the hero, and gently back in on scroll
+      canvas.classList.toggle('behind-hero', heroCovers);
     };
     checkHero();
     const heroTimer = window.setInterval(checkHero, 500);
     window.addEventListener('scroll', checkHero, { passive: true });
 
     const draw = (now: number) => {
-      if ((!heroCovers || lastDraw < 0) && now - lastDraw >= FRAME_MS - 1) {
+      if ((!heroCovers || needsRedraw) && now - lastDraw >= FRAME_MS - 1) {
+        needsRedraw = false;
         lastDraw = now;
         gl.uniform1f(uTime, (now - start) / 1000);
         gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
@@ -162,6 +200,7 @@ export function WaterBackground() {
     return () => {
       cancelAnimationFrame(raf);
       window.clearInterval(heroTimer);
+      themeWatcher.disconnect();
       window.removeEventListener('scroll', checkHero);
       window.removeEventListener('resize', resize);
       canvas.classList.remove('ready');

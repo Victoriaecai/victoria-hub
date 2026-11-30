@@ -6,10 +6,16 @@ import Navbar from '../Navbar/Navbar.tsx';
 import { WaterBackground } from '../Water/Water.tsx';
 import Intro from '../Intro/Intro.tsx';
 import { IntroDoneContext, markIntroSeen, shouldPlayIntro } from '../Intro/intro-context.ts';
+import { ThemeContext, applyTheme, initialTheme, type SiteTheme } from '../Theme/theme.ts';
 
 function Layout() {
   const location = useLocation();
   const outlet = useOutlet();
+
+  // Day (blossom) / night mode, remembered between visits
+  const [theme, setTheme] = useState<SiteTheme>(initialTheme);
+  const toggleTheme = useCallback(() => setTheme((t) => (t === 'night' ? 'blossom' : 'night')), []);
+  useEffect(() => applyTheme(theme), [theme]);
 
   // Opening cutscene: plays once per session; the page reveals itself when it ends
   const [playIntro] = useState(shouldPlayIntro);
@@ -26,6 +32,7 @@ function Layout() {
   }, [location.pathname]);
 
   return (
+    <ThemeContext.Provider value={{ theme, toggle: toggleTheme }}>
     <IntroDoneContext.Provider value={revealed}>
       <div className="app">
         <WaterBackground />
@@ -55,6 +62,7 @@ function Layout() {
       </div>
       {!introDone && <Intro onReveal={revealPage} onDone={finishIntro} />}
     </IntroDoneContext.Provider>
+    </ThemeContext.Provider>
   );
 }
 

@@ -199,3 +199,70 @@
   opacity: 0;
   pointer-events: none;
 }
+
+/* ---- day / night toggle ---- */
+.theme-toggle {
+  position: relative;
+  width: 34px;
+  height: 34px;
+  margin-left: clamp(4px, 1.5vw, 14px);
+  padding: 0;
+  display: grid;
+  place-items: center;
+  border: 1px solid var(--line-strong);
+  border-radius: 50%;
+  background: transparent;
+  color: var(--muted);
+  transition: color 0.3s, border-color 0.3s, transform 0.5s var(--ease);
+}
+
+.theme-toggle:hover {
+  color: var(--gold);
+  border-color: var(--gold);
+  transform: rotate(-15deg);
+}
+
+.theme-toggle svg {
+  width: 17px;
+  height: 17px;
+  overflow: visible;
+}
+
+.tt-sun circle {
+  fill: currentColor;
+}
+
+.tt-sun line {
+  stroke: currentColor;
+  stroke-width: 1.6;
+  stroke-linecap: round;
+}
+
+.tt-moon {
+  fill: currentColor;
+}
+
+.tt-sun,
+.tt-moon {
+  transform-origin: 12px 12px;
+  transition: opacity 0.4s var(--ease), transform 0.5s var(--ease);
+}
+
+/* day: show the moon (switch to night); night: show the sun (switch to day) */
+.theme-toggle .tt-sun { opacity: 0; transform: rotate(-90deg) scale(0.5); }
+.theme-toggle.is-night .tt-sun { opacity: 1; transform: none; }
+.theme-toggle.is-night .tt-moon { opacity: 0; transform: rotate(90deg) scale(0.5); }
+
+.nav-on-dark .theme-toggle {
+  color: rgba(248, 240, 225, 0.8);
+  border-color: rgba(248, 240, 225, 0.35);
+}
+
+.nav-links {
+  align-items: center;
+}
+
+/* night mode: dark glass nav once scrolled */
+html[data-theme='night'] .nav-scrolled {
+  background: rgba(11, 19, 28, 0.78);
+}

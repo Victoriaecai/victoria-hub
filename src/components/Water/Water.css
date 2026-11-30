@@ -24,6 +24,11 @@
   opacity: 0.6;
 }
 
+/* Behind the home hero the lines are hidden; they fade back in as you scroll down */
+.water-canvas.ready.behind-hero {
+  opacity: 0;
+}
+
 /* On narrow screens the lines sit right behind text, so keep them very faint */
 @media (max-width: 900px) {
   .water-canvas.ready {

@@ -80,13 +80,13 @@
 .hero .btn-light {
   background: #f8f0e1;
   border-color: #f8f0e1;
-  color: var(--ink);
+  color: #1e2b2d;
 }
 
 .hero .btn-light:hover {
   background: #fff;
   border-color: #fff;
-  color: var(--ink);
+  color: #1e2b2d;
   box-shadow: 0 0 30px rgba(255, 230, 180, 0.35);
 }
 
@@ -101,7 +101,7 @@
 .hero .btn-ghost-light:hover {
   background: #f8f0e1;
   border-color: #f8f0e1;
-  color: var(--ink);
+  color: #1e2b2d;
 }
 
 @media (max-width: 760px) {

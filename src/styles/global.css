@@ -293,3 +293,55 @@ textarea {
     transition-duration: 0.001ms !important;
   }
 }
+
+/* ================================================================== */
+/* Night mode                                                          */
+/* ================================================================== */
+
+html[data-theme='night'] {
+  --ivory: #0b131c;
+  --sand: #111d28;
+  --linen: #1a2a36;
+
+  --ink: #efe6d6;
+  --text: #efe6d6;
+  --muted: #a7b1b0;
+  --faint: #6f7e80;
+
+  --sea: #8cc5b8;
+  --lagoon: #5f938a;
+  --coral: #e6a58a;
+  --gold: #d9b46c;
+  --gold-light: #ecd29c;
+
+  --line: rgba(239, 230, 214, 0.12);
+  --line-strong: rgba(239, 230, 214, 0.26);
+  --surface: rgba(20, 34, 46, 0.5);
+
+  color-scheme: dark;
+}
+
+/* smooth hand-over between day and night */
+html,
+body,
+.glass,
+.nav,
+.footer {
+  transition: background-color 0.6s var(--ease), color 0.6s var(--ease), border-color 0.6s var(--ease);
+}
+
+html[data-theme='night'] .glass {
+  background: linear-gradient(160deg, rgba(28, 44, 58, 0.78), rgba(16, 28, 40, 0.6));
+  border-color: rgba(239, 230, 214, 0.1);
+  box-shadow:
+    0 1px 0 rgba(0, 0, 0, 0.2),
+    0 30px 60px -30px rgba(0, 0, 0, 0.6);
+}
+
+html[data-theme='night'] .tag {
+  background: rgba(140, 197, 184, 0.12);
+}
+
+html[data-theme='night'] .modal-overlay {
+  background: rgba(3, 8, 14, 0.6);
+}

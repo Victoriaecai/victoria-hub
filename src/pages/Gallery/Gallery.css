@@ -43,7 +43,7 @@
   display: flex;
   flex-direction: column;
   gap: 2px;
-  background: linear-gradient(180deg, transparent, rgba(251, 247, 240, 0.94) 55%);
+  background: linear-gradient(180deg, transparent, color-mix(in srgb, var(--ivory) 94%, transparent) 55%);
   opacity: 0;
   transform: translateY(10px);
   transition: opacity 0.5s var(--ease), transform 0.5s var(--ease);

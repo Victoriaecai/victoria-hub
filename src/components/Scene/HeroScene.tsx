@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useRef } from 'react';
 import { motion, useReducedMotion, useScroll, useTransform } from 'framer-motion';
+import { useSiteTheme } from '../Theme/theme.ts';
 import './HeroScene.css';
 
 /*
@@ -114,14 +115,6 @@ const PALETTES: Record<Theme, Record<'far' | 'mid' | 'near', string[]>> = {
   },
 };
 
-/** Which palette to show: the warm blossom scene by default, or ?palette=night for the moonlit one. */
-function sceneTheme(): Theme {
-  return new URLSearchParams(window.location.search).get('palette') === 'night' ? 'night' : 'blossom';
-}
-
-function useTheme(): Theme {
-  return useMemo(() => sceneTheme(), []);
-}
 
 /** Even bands, with a slightly wider teal outer edge. */
 function bandScales(palette: string[]) {
@@ -414,7 +407,7 @@ const REACH = 170; // px: how close the cursor must be to move a lantern
 /* ------------------------------------------------------------------ */
 
 function HeroScene() {
-  const theme = useTheme();
+  const theme: Theme = useSiteTheme().theme;
   const palettes = PALETTES[theme];
   const reduce = useReducedMotion();
   const sceneRef = useRef<HTMLDivElement>(null);
@@ -498,15 +491,22 @@ function HeroScene() {
             <stop offset="55%" stopColor="#06141a" stopOpacity="0.25" />
             <stop offset="100%" stopColor="#06141a" stopOpacity="0.7" />
           </linearGradient>
+          {/* mist colours come from CSS variables so they follow day / night */}
           <linearGradient id="mist" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0%" stopColor="#fbf3e4" stopOpacity="0" />
-            <stop offset="30%" stopColor="#fbf3e4" stopOpacity="0.55" />
-            <stop offset="100%" stopColor="#fbf7f0" stopOpacity="0.95" />
+            <stop offset="0%" className="mist-hi" stopOpacity="0" />
+            <stop offset="30%" className="mist-hi" stopOpacity="0.55" />
+            <stop offset="100%" className="mist-lo" stopOpacity="0.95" />
+          </linearGradient>
+          {/* the front mist dissolves into the page colour below the hero */}
+          <linearGradient id="mist-front" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" className="front-hi" stopOpacity="0" />
+            <stop offset="30%" className="front-hi" stopOpacity="0.6" />
+            <stop offset="100%" className="front-lo" stopOpacity="1" />
           </linearGradient>
           <linearGradient id="mist-tint" x1="0" y1="0" x2="1" y2="0">
-            <stop offset="0%" stopColor="#cfe8dc" stopOpacity="0.5" />
-            <stop offset="50%" stopColor="#f3d9c4" stopOpacity="0.45" />
-            <stop offset="100%" stopColor="#e2d6ef" stopOpacity="0.5" />
+            <stop offset="0%" className="tint-a" stopOpacity="0.5" />
+            <stop offset="50%" className="tint-b" stopOpacity="0.45" />
+            <stop offset="100%" className="tint-c" stopOpacity="0.5" />
           </linearGradient>
           <radialGradient id="moon-halo-warm">
             <stop offset="0%" stopColor="#ffe9c4" stopOpacity="0.9" />
@@ -665,7 +665,7 @@ function HeroScene() {
 
       <div className="mist-layer fast">
         <svg viewBox={`0 0 ${W * 2} ${H}`} preserveAspectRatio="none">
-          <path d={mistPath(805, 16, 4)} fill="url(#mist)" />
+          <path d={mistPath(805, 16, 4)} fill="url(#mist-front)" />
         </svg>
       </div>
 

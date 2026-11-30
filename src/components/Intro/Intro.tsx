@@ -3,7 +3,7 @@ import { useAnimate } from 'framer-motion';
 import './Intro.css';
 
 /** The cutscene lands on a warm sun (blossom palette) or cools into a pale moon (?palette=night). */
-const landsOnMoon = () => new URLSearchParams(window.location.search).get('palette') === 'night';
+const landsOnMoon = () => document.documentElement.dataset.theme === 'night';
 
 /**
  * Opening cutscene: a dark sky, the sun rises from the horizon to the middle of the screen,

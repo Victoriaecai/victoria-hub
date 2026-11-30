@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import { Link, NavLink, useLocation } from 'react-router-dom';
 import { useIntroDone } from '../Intro/intro-context.ts';
+import { useSiteTheme } from '../Theme/theme.ts';
 import './Navbar.css';
 
 const links = [
@@ -49,8 +50,36 @@ function Moon() {
   );
 }
 
+/** Sun / moon button that switches between the blossom (day) and night palettes. */
+function ThemeToggle() {
+  const { theme, toggle } = useSiteTheme();
+  const night = theme === 'night';
+  return (
+    <button
+      type="button"
+      className={`theme-toggle ${night ? 'is-night' : ''}`}
+      onClick={toggle}
+      aria-label={night ? 'Switch to day mode' : 'Switch to night mode'}
+      title={night ? 'Day mode' : 'Night mode'}
+    >
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        {/* sun: shown in night mode (click for day) */}
+        <g className="tt-sun">
+          <circle cx="12" cy="12" r="4.2" />
+          {[0, 45, 90, 135, 180, 225, 270, 315].map((a) => (
+            <line key={a} x1="12" y1="2.6" x2="12" y2="5" transform={`rotate(${a} 12 12)`} />
+          ))}
+        </g>
+        {/* moon: shown in day mode (click for night) */}
+        <path className="tt-moon" d="M15.5 3.6a8.6 8.6 0 1 0 4.9 13.6A7.2 7.2 0 0 1 15.5 3.6Z" />
+      </svg>
+    </button>
+  );
+}
+
 function Navbar() {
   const [scrolled, setScrolled] = useState(false);
+  const { theme } = useSiteTheme();
   const { pathname } = useLocation();
   const introDone = useIntroDone();
 
@@ -61,8 +90,8 @@ function Navbar() {
     return () => window.removeEventListener('scroll', onScroll);
   }, []);
 
-  // Over the night-sky hero the nav uses light text until it gets its own background
-  const onDark = pathname === '/' && !scrolled;
+  // Light text over the hero, and everywhere in night mode
+  const onDark = theme === 'night' || (pathname === '/' && !scrolled);
 
   return (
     <header className={`nav ${scrolled ? 'nav-scrolled' : ''} ${onDark ? 'nav-on-dark' : ''} ${introDone ? '' : 'nav-hidden'}`}>
@@ -82,6 +111,7 @@ function Navbar() {
               {label}
             </NavLink>
           ))}
+          <ThemeToggle />
         </nav>
       </div>
     </header>

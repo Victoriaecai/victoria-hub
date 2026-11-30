@@ -412,3 +412,44 @@
     display: none;
   }
 }
+
+/* ================================================================== */
+/* Mist colours per theme                                              */
+/* ================================================================== */
+
+.scene {
+  /* day: cream mist that matches the ivory page */
+  --mist-hi: #fbf3e4;
+  --mist-lo: #fbf7f0;
+  --front-hi: #fbf3e4;
+  --front-lo: #fbf7f0;
+  --tint-a: #cfe8dc;
+  --tint-b: #f3d9c4;
+  --tint-c: #e2d6ef;
+}
+
+.scene.theme-night {
+  /* night: moonlit blue-grey haze, with the front mist sinking into the night-blue page */
+  --mist-hi: #9fb4bd;
+  --mist-lo: #5e7480;
+  --front-hi: #22344a;
+  --front-lo: #0b131c;
+  --tint-a: #6f8f95;
+  --tint-b: #7f7b90;
+  --tint-c: #6a7c96;
+}
+
+.mist-hi { stop-color: var(--mist-hi); }
+.mist-lo { stop-color: var(--mist-lo); }
+.front-hi { stop-color: var(--front-hi); }
+.front-lo { stop-color: var(--front-lo); }
+.tint-a { stop-color: var(--tint-a); }
+.tint-b { stop-color: var(--tint-b); }
+.tint-c { stop-color: var(--tint-c); }
+
+/* Night: the bottom of the scene turns transparent and dissolves into the page behind it,
+   so there's no edge where the hero ends (day mode's cream mist already matches the page) */
+.scene.theme-night {
+  mask-image: linear-gradient(180deg, #000 0%, #000 66%, transparent 100%);
+  -webkit-mask-image: linear-gradient(180deg, #000 0%, #000 66%, transparent 100%);
+}

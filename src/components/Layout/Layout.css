@@ -16,7 +16,7 @@
   position: relative;
   z-index: 1;
   border-top: 1px solid var(--line);
-  background: rgba(243, 234, 219, 0.6);
+  background: color-mix(in srgb, var(--sand) 60%, transparent);
 }
 
 .footer-inner {
