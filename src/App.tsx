@@ -1,19 +1,19 @@
-import AboutMe from './components/AboutMe/AboutMe.tsx';
-import Projects from './components/Projects/Projects.tsx';
-import ArtGallery from './components/ArtGallery/ArtGallery.tsx';
-import Layout from "./components/Layout/Layout.tsx";
-import './App.css'; 
-import { Routes, Route } from 'react-router-dom';
+import { Navigate, Route, Routes } from 'react-router-dom';
+import Layout from './components/Layout/Layout.tsx';
+import Home from './pages/Home/Home.tsx';
+import Projects from './pages/Projects/Projects.tsx';
+import Gallery from './pages/Gallery/Gallery.tsx';
 
 function App() {
   return (
     <Routes>
-        <Route path = "/" element={<Layout />}>
-            <Route index element={<AboutMe />} />
-            <Route path="/about" element={<AboutMe />} />
-            <Route path="/projects" element={<Projects />} />
-            <Route path="/gallery" element={<ArtGallery />} />
-         </Route>
+      <Route element={<Layout />}>
+        <Route index element={<Home />} />
+        <Route path="projects" element={<Projects />} />
+        <Route path="gallery" element={<Gallery />} />
+        {/* Old links and unknown paths go home */}
+        <Route path="*" element={<Navigate to="/" replace />} />
+      </Route>
     </Routes>
   );
 }

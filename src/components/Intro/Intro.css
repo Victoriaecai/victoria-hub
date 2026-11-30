@@ -1,0 +1,118 @@
+.intro {
+  position: fixed;
+  inset: 0;
+  z-index: 300;
+  overflow: hidden;
+  cursor: inherit;
+}
+
+.intro-veil {
+  position: absolute;
+  inset: 0;
+}
+
+.intro-night,
+.intro-dawn,
+.intro-stars {
+  position: absolute;
+  inset: 0;
+}
+
+.intro-night {
+  background: linear-gradient(180deg, #02060a 0%, #071420 45%, #10222c 80%, #1b2d33 100%);
+}
+
+/* Dawn: warmth spreading up from the horizon behind the sun */
+.intro-dawn {
+  opacity: 0;
+  background:
+    radial-gradient(60% 45% at 50% 100%, rgba(250, 196, 140, 0.55) 0%, rgba(214, 150, 128, 0.16) 45%, transparent 75%),
+    linear-gradient(180deg, transparent 0%, transparent 50%, rgba(96, 82, 92, 0.25) 78%, rgba(214, 160, 118, 0.42) 100%);
+}
+
+.intro-stars {
+  background-image:
+    radial-gradient(1px 1px at 12% 18%, #fff6e0 50%, transparent 51%),
+    radial-gradient(1px 1px at 27% 8%, #fff6e0 50%, transparent 51%),
+    radial-gradient(1.5px 1.5px at 41% 22%, #fff6e0 50%, transparent 51%),
+    radial-gradient(1px 1px at 58% 12%, #fff6e0 50%, transparent 51%),
+    radial-gradient(1.5px 1.5px at 73% 26%, #fff6e0 50%, transparent 51%),
+    radial-gradient(1px 1px at 86% 9%, #fff6e0 50%, transparent 51%),
+    radial-gradient(1px 1px at 93% 31%, #fff6e0 50%, transparent 51%),
+    radial-gradient(1px 1px at 6% 37%, #fff6e0 50%, transparent 51%),
+    radial-gradient(1.5px 1.5px at 35% 40%, #fff6e0 50%, transparent 51%),
+    radial-gradient(1px 1px at 64% 38%, #fff6e0 50%, transparent 51%),
+    radial-gradient(1px 1px at 79% 45%, #fff6e0 50%, transparent 51%),
+    radial-gradient(1px 1px at 19% 52%, #fff6e0 50%, transparent 51%);
+}
+
+/* The sun sits in the centre of the screen; framer-motion moves it with transforms only */
+.intro-sun {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 220px;
+  height: 220px;
+  margin: -110px 0 0 -110px;
+  will-change: transform;
+}
+
+.intro-sun-warm,
+.intro-sun-cool {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+}
+
+.intro-sun-warm {
+  background: radial-gradient(circle at 45% 42%, #fffaf0 0%, #ffe2a8 45%, #f9b56f 100%);
+  box-shadow:
+    0 0 40px 10px rgba(255, 210, 140, 0.7),
+    0 0 120px 40px rgba(250, 160, 100, 0.35);
+}
+
+/* Moonlight version it cools into on its way to the moon's position */
+.intro-sun-cool {
+  opacity: 0;
+  background: radial-gradient(circle at 44% 40%, #ffffff 0%, #fff8ea 55%, #f6e6c8 100%);
+  box-shadow:
+    0 0 24px rgba(255, 246, 222, 0.9),
+    0 0 70px rgba(255, 236, 200, 0.45);
+}
+
+/* matching contour rings so the hand-off to the hero moon is seamless */
+.intro-sun-cool::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  /* two close rings, matching the hero moon (radii 128 and 108 of 150, scaled to this 110px radius) */
+  background:
+    radial-gradient(circle at 50% 50%, transparent 93.3px, rgba(214, 176, 120, 0.5) 93.9px, transparent 94.9px),
+    radial-gradient(circle at 50% 50%, transparent 78.6px, rgba(150, 196, 184, 0.5) 79.2px, transparent 80.2px);
+}
+
+.intro-rays {
+  position: absolute;
+  inset: -180%;
+  border-radius: 50%;
+  opacity: 0;
+  background: radial-gradient(circle, rgba(255, 214, 160, 0.5) 0%, rgba(250, 170, 110, 0.18) 30%, transparent 60%);
+}
+
+/* Horizon: the sun rises from behind this, so it sits above the sun */
+.intro-horizon {
+  top: auto;
+  height: 28vh;
+  background: linear-gradient(180deg, transparent 0%, #10202a 55%, #0b1820 100%);
+}
+
+.intro-horizon::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 40%;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(255, 210, 160, 0.55), transparent);
+}

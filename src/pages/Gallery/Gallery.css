@@ -1,0 +1,101 @@
+.gallery-header {
+  position: relative;
+}
+
+.masonry {
+  columns: 3 300px;
+  column-gap: 20px;
+}
+
+.art {
+  position: relative;
+  display: block;
+  width: 100%;
+  margin: 0 0 20px;
+  padding: 0;
+  border: 0;
+  border-radius: var(--radius);
+  overflow: hidden;
+  background: var(--sand);
+  break-inside: avoid;
+  text-align: left;
+  transition: border-color 0.5s var(--ease), box-shadow 0.5s var(--ease);
+}
+
+.art:hover {
+  box-shadow: 0 30px 60px -28px rgba(110, 85, 50, 0.45);
+}
+
+.art-media {
+  width: 100%;
+  height: auto;
+  transition: transform 1.2s var(--ease);
+}
+
+.art:hover .art-media {
+  transform: scale(1.04);
+}
+
+.art-caption {
+  position: absolute;
+  inset: auto 0 0 0;
+  padding: 60px 20px 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  background: linear-gradient(180deg, transparent, rgba(251, 247, 240, 0.94) 55%);
+  opacity: 0;
+  transform: translateY(10px);
+  transition: opacity 0.5s var(--ease), transform 0.5s var(--ease);
+}
+
+.art:hover .art-caption,
+.art:focus-visible .art-caption {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.art-title {
+  font-family: var(--serif);
+  font-weight: 400;
+  font-size: 1.5rem;
+  line-height: 1.15;
+  color: var(--ink);
+  -webkit-text-stroke: 0.5px currentColor;
+}
+
+.art-desc {
+  font-size: 0.88rem;
+  color: var(--muted);
+}
+
+/* Captions are always visible on touch devices, which have no hover */
+@media (hover: none) {
+  .art-caption {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* ---------- Lightbox ---------- */
+
+.modal.lightbox {
+  width: min(960px, 100%);
+}
+
+.lightbox-media {
+  width: 100%;
+  max-height: 68vh;
+  object-fit: contain;
+  background: var(--sand);
+}
+
+.lightbox-footer {
+  margin-top: 22px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  color: var(--muted);
+}

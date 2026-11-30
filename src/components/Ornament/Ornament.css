@@ -1,0 +1,28 @@
+.ornament {
+  display: block;
+  width: 150px;
+  height: auto;
+  overflow: visible;
+}
+
+.ornament path {
+  fill: none;
+  stroke: var(--gold);
+  stroke-width: 1.1;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.ornament path.thin {
+  stroke-width: 0.7;
+}
+
+.ornament path.center,
+.ornament circle {
+  fill: var(--gold);
+  stroke: none;
+}
+
+.heading-ornament {
+  margin-bottom: 18px;
+}

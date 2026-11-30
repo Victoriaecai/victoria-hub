@@ -1,78 +1,201 @@
-.navigation {
+.nav {
   position: fixed;
   top: 0;
   left: 0;
-  width: 100%;
-  height: 60px;
-  background-color: white;
+  right: 0;
+  z-index: 50;
+  transition: background 0.5s var(--ease), box-shadow 0.5s var(--ease);
+}
+
+.nav-inner {
+  max-width: var(--max);
+  margin: 0 auto;
+  height: 84px;
+  padding: 0 clamp(20px, 5vw, 48px);
   display: flex;
   align-items: center;
-  justify-content: center;
-  padding: 0 2rem;
-  z-index: 10;
-  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+  justify-content: space-between;
+  transition: height 0.5s var(--ease);
 }
 
-.nav-center {
+.nav-scrolled {
+  background: rgba(251, 247, 240, 0.78);
+  backdrop-filter: blur(16px) saturate(130%);
+  -webkit-backdrop-filter: blur(16px) saturate(130%);
+  box-shadow: 0 1px 0 var(--line);
+}
+
+.nav-scrolled .nav-inner {
+  height: 68px;
+}
+
+.nav-logo {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.moon {
+  width: 34px;
+  height: 34px;
+  overflow: visible;
+  /* soft moonlight glow */
+  filter: drop-shadow(0 0 3px rgba(255, 240, 205, 0.9)) drop-shadow(0 0 10px rgba(246, 220, 165, 0.55));
+  transition: filter 0.8s var(--ease);
+}
+
+.nav-logo:hover .moon {
+  filter: drop-shadow(0 0 4px rgba(255, 246, 220, 1)) drop-shadow(0 0 16px rgba(250, 225, 170, 0.85));
+}
+
+/* Moon: spins in place around its own centre while shrinking away.
+   When un-hovered it waits for the star to shrink back first, then spins back in. */
+.moon-body {
+  transform-origin: 15px 16px;
+  transition:
+    transform 0.75s cubic-bezier(0.55, 0, 0.35, 1) 0.3s,
+    opacity 0.5s ease 0.35s;
+}
+
+.nav-logo:hover .moon-body {
+  transform: rotate(-400deg) scale(0);
+  opacity: 0;
+  transition-delay: 0s, 0.25s;
+}
+
+/* Star: moves to the centre and grows once the moon is gone */
+.star-move {
+  transform-origin: 24px 22px;
+  transition: transform 0.5s var(--ease);
+}
+
+.nav-logo:hover .star-move {
+  transform: translate(-8px, -6px) scale(2.7);
+  transition: transform 0.7s cubic-bezier(0.34, 1.56, 0.64, 1) 0.45s;
+}
+
+/* Idle twinkle; spins continuously while hovered */
+.star-spin {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: twinkle 3.5s ease-in-out infinite;
+}
+
+@keyframes twinkle {
+  0%, 100% { opacity: 0.6; transform: scale(0.8); }
+  50%      { opacity: 1; transform: scale(1.05); }
+}
+
+.nav-logo:hover .star-spin {
+  animation: star-spin 2.4s linear infinite;
+}
+
+@keyframes star-spin {
+  0%   { transform: rotate(0deg) scale(1); }
+  50%  { transform: rotate(180deg) scale(1.12); }
+  100% { transform: rotate(360deg) scale(1); }
+}
+
+.spark {
+  fill: #fff4d6;
+  opacity: 0;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+.nav-logo:hover .spark {
+  animation: spark-pop 1.4s ease-out 0.8s infinite;
+}
+
+.nav-logo:hover .spark-2 { animation-delay: 1.05s; }
+.nav-logo:hover .spark-3 { animation-delay: 1.3s; }
+.nav-logo:hover .spark-4 { animation-delay: 1.55s; }
+
+@keyframes spark-pop {
+  0%   { opacity: 0; transform: scale(0) rotate(0deg); }
+  30%  { opacity: 1; transform: scale(1.4) rotate(45deg); }
+  70%  { opacity: 0.6; transform: scale(0.9) rotate(90deg); }
+  100% { opacity: 0; transform: scale(0) rotate(135deg); }
+}
+
+.nav-name {
+  font-family: var(--script);
+  font-size: 1.75rem;
+  line-height: 1;
+  padding-top: 6px;
+  color: var(--ink);
+}
+
+.nav-links {
+  display: flex;
+  gap: clamp(18px, 3vw, 40px);
+}
+
+.nav-link {
+  position: relative;
+  padding: 6px 0;
+  font-size: 0.72rem;
+  font-weight: 400;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  color: var(--muted);
+  transition: color 0.3s;
+}
+
+/* Underline that draws in from the centre */
+.nav-link::after {
+  content: '';
   position: absolute;
   left: 50%;
-  transform: translateX(-55%);
-  display: flex;
-  gap: 2rem;
-  z-index: 1;
+  right: 50%;
+  bottom: 0;
+  height: 1px;
+  background: var(--gold);
+  transition: left 0.45s var(--ease), right 0.45s var(--ease);
 }
 
-.navigation .logo {
-  position: absolute;
-  left: 2rem; 
-  padding: 2px 0;
+.nav-link:hover,
+.nav-link.active {
+  color: var(--ink);
 }
 
-
-.navigation .logo img {
-  height: 65px;
-  width: auto;
+.nav-link:hover::after,
+.nav-link.active::after {
+  left: 0;
+  right: 0.28em;
 }
 
-.navigation nav {
-  display: flex;
-  gap: 2rem;
+@media (max-width: 560px) {
+  .nav-name {
+    display: none;
+  }
 }
 
-
-.navigation nav a {
-  text-decoration: none;
-  font-size: 18px;
-  color: #8B6540;
-  transition: all 0.3s ease;
-  font-family: 'Eina01', sans-serif;
-  padding: 8px 16px;
-  border-radius: 6px;
-  position: relative;
+/* Light variant while floating over the night-sky hero */
+.nav-on-dark .nav-name {
+  color: #f8f0e1;
 }
 
-.navigation nav a:hover {
-  color: #5a3d2a;
-  background-color: rgba(139, 101, 64, 0.1);
-  transform: translateY(-2px);
+.nav-on-dark .nav-link {
+  color: rgba(248, 240, 225, 0.72);
 }
 
-.navigation nav a:active {
-  transform: translateY(0);
+.nav-on-dark .nav-link:hover,
+.nav-on-dark .nav-link.active {
+  color: #fff;
 }
 
-
-.navigation nav a svg {
-  transition: color 0.2s ease-out;
+.nav-name,
+.nav-link {
+  transition: color 0.4s var(--ease);
 }
 
-.navigation a:hover svg {
-  color: #885d3a;
+/* Hidden during the opening cutscene, then fades in with the page */
+.nav {
+  transition: opacity 0.9s var(--ease), background 0.5s var(--ease), box-shadow 0.5s var(--ease);
 }
 
-
-.navigation nav a.active svg {
-  color: #ffc880;
+.nav-hidden {
+  opacity: 0;
+  pointer-events: none;
 }
-
-

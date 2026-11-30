@@ -1,36 +1,38 @@
 {
-  "name": "portfolio",
+  "name": "victoria-hub",
   "private": true,
   "version": "0.0.0",
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "vite build",
+    "build": "tsc -b && vite build",
+    "lint": "eslint .",
     "preview": "vite preview",
     "predeploy": "npm run build",
     "deploy": "gh-pages -d dist"
   },
   "devDependencies": {
-    "@types/react-router-dom": "^5.3.3",
+    "@eslint/js": "^10.0.1",
+    "@types/react": "^19.3.3",
+    "@types/react-dom": "^19.3.0",
     "@vitejs/plugin-react": "^5.1.0",
     "baseline-browser-mapping": "^2.10.23",
+    "eslint": "^10.16.0",
+    "eslint-plugin-react-hooks": "^7.1.1",
+    "eslint-plugin-react-refresh": "^0.5.8",
     "gh-pages": "^6.3.0",
+    "globals": "^17.14.0",
     "typescript": "~5.9.3",
-    "vite": "^7.1.12",
-    "vite-plugin-gh-pages": "^1.0.1"
+    "typescript-eslint": "^8.74.0",
+    "vite": "^7.1.12"
   },
   "dependencies": {
-    "@types/react": "^19.2.2",
-    "@types/react-dom": "^19.2.2",
-    "@types/react-youtube": "^7.6.2",
     "framer-motion": "^12.27.1",
     "react": "^19.2.0",
     "react-dom": "^19.2.0",
-    "react-router-dom": "^7.9.5",
-    "react-youtube": "^10.1.0"
+    "react-router-dom": "^7.9.5"
   },
   "description": "My portfolio site!",
-  "main": "eslint.config.js",
   "repository": {
     "type": "git",
     "url": "git+https://github.com/Victoriaecai/victoria-hub.git"
@@ -41,5 +43,5 @@
   "bugs": {
     "url": "https://github.com/Victoriaecai/victoria-hub/issues"
   },
-  "homepage": "https://github.com/Victoriaecai/victoria-hub#readme"
+  "homepage": "https://victoriaecai.github.io/victoria-hub/"
 }
